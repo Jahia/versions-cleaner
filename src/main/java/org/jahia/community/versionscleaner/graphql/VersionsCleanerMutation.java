@@ -22,6 +22,7 @@ import javax.jcr.Value;
 import javax.jcr.version.VersionManager;
 import java.util.Dictionary;
 import java.util.Hashtable;
+import java.util.regex.Pattern;
 
 @GraphQLName("VersionsCleanerMutation")
 @GraphQLDescription("Versions Cleaner mutations")
@@ -105,6 +106,23 @@ public class VersionsCleanerMutation {
 
     private static final String TEST_NODE_PARENT = "/sites/systemsite/contents";
     private static final String TEST_NODE_PREFIX = "vc-test-";
+    private static final Pattern TEST_NODE_SUFFIX = Pattern.compile("[A-Za-z0-9_-]{1,64}");
+    static final int MAX_TEST_VERSIONS = 100;
+
+    static String testNodeName(String name) {
+        if (name == null || !TEST_NODE_SUFFIX.matcher(name).matches()) {
+            throw new IllegalArgumentException("Test node name must be 1 to 64 letters, digits, '-' or '_'");
+        }
+        return TEST_NODE_PREFIX + name;
+    }
+
+    static int testVersionCount(Integer versionCount) {
+        final int count = versionCount != null ? versionCount : 1;
+        if (count < 0 || count > MAX_TEST_VERSIONS) {
+            throw new IllegalArgumentException("versionCount must be between 0 and " + MAX_TEST_VERSIONS);
+        }
+        return count;
+    }
 
     @GraphQLField
     @GraphQLName("createTestVersions")
@@ -119,10 +137,11 @@ public class VersionsCleanerMutation {
             @GraphQLDescription("Number of non-root versions to create")
             Integer versionCount) {
 
+        final String nodeName = testNodeName(name);
+        final int count = testVersionCount(versionCount);
         try {
             final JCRSessionWrapper session = JCRSessionFactory.getInstance()
                     .getCurrentSystemSession(Constants.EDIT_WORKSPACE, null, null);
-            final String nodeName = TEST_NODE_PREFIX + name;
             final JCRNodeWrapper parent = session.getNode(TEST_NODE_PARENT);
 
             if (parent.hasNode(nodeName)) {
@@ -141,7 +160,6 @@ public class VersionsCleanerMutation {
 
             final VersionManager vm = session.getWorkspace().getVersionManager();
             final String nodePath = testNode.getPath();
-            final int count = versionCount != null ? versionCount : 1;
 
             for (int i = 0; i < count; i++) {
                 if (i > 0) {
@@ -173,14 +191,14 @@ public class VersionsCleanerMutation {
                     + " the referencing node B is 'vc-test-<name>-ref'.")
             String name) {
 
+        final String nodeNameA = testNodeName(name);
+        final String nodeNameB = nodeNameA + "-ref";
         try {
             final JCRSessionWrapper session = JCRSessionFactory.getInstance()
                     .getCurrentSystemSession(Constants.EDIT_WORKSPACE, null, null);
             final JCRNodeWrapper parent = session.getNode(TEST_NODE_PARENT);
             final VersionManager vm = session.getWorkspace().getVersionManager();
 
-            final String nodeNameA = TEST_NODE_PREFIX + name;
-            final String nodeNameB = TEST_NODE_PREFIX + name + "-ref";
             removeIfPresent(session, vm, parent, nodeNameA);
             removeIfPresent(session, vm, parent, nodeNameB);
 
@@ -239,10 +257,10 @@ public class VersionsCleanerMutation {
             @GraphQLDescription("Same suffix used when creating the node")
             String name) {
 
+        final String nodeName = testNodeName(name);
         try {
             final JCRSessionWrapper session = JCRSessionFactory.getInstance()
                     .getCurrentSystemSession(Constants.EDIT_WORKSPACE, null, null);
-            final String nodeName = TEST_NODE_PREFIX + name;
             final JCRNodeWrapper parent = session.getNode(TEST_NODE_PARENT);
             if (!parent.hasNode(nodeName)) {
                 return Boolean.TRUE;

@@ -1,0 +1,11 @@
+query getChildNames($path: String!) {
+    jcr(workspace: EDIT) {
+        nodeByPath(path: $path) {
+            children {
+                nodes {
+                    name
+                }
+            }
+        }
+    }
+}

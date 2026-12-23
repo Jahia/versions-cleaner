@@ -5,7 +5,7 @@ Jahia module to clean versions by:
 - keeping the last N versions
 - removing the orphaned versions
 
-Requires Jahia 8.2.3.0 or later.
+Requires Jahia 8.2.3.0 or later and app-shell 4.1 or later.
 
 Admin UI available at `/jahia/administration/versionsCleaner`.
 

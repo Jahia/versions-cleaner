@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, CheckboxItem, Input, NumberInput, Switch, Tooltip, Typography} from '@jahia/moonstone';
-import styles from './VersionsCleaner.scss';
+import styles from './VersionsCleaner.module.scss';
 import {GET_CONFIG, SAVE_CONFIG} from './VersionsCleaner.gql';
 
 const DEFAULT_CONFIG = {

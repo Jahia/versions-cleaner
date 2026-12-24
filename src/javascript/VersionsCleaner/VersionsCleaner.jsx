@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, CheckboxItem, Input, Loader, NumberInput, Tooltip, Typography} from '@jahia/moonstone';
-import styles from './VersionsCleaner.scss';
+import styles from './VersionsCleaner.module.scss';
 import {IS_RUNNING, RUN_CLEANER} from './VersionsCleaner.gql';
 
 const POLL_INTERVAL_MS = 3000;

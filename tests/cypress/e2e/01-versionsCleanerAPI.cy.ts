@@ -9,6 +9,8 @@ describe('Versions Cleaner - GraphQL API', () => {
     const saveConfig: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/saveConfig.graphql');
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const runCleaner: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/runCleaner.graphql');
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const setStartupDelay: DocumentNode = require('graphql-tag/loader!../fixtures/graphql/mutation/setStartupDelay.graphql');
 
     before(() => {
         cy.login();
@@ -141,6 +143,21 @@ describe('Versions Cleaner - GraphQL API', () => {
     // --- versionsCleaner.run ---
 
     describe('versionsCleaner.run', () => {
+        // On a repository with few versions a clean ends within milliseconds, before the next query can see
+        // it running. The tests that need a clean in progress arm a startup delay, as 02-versionsCleanerExecution
+        // does, and wait until the clean of the previous test has ended.
+        const armStartupDelay = () => {
+            cy.waitUntil(
+                () => cy.apollo({query: isRunning}).its('data.versionsCleaner.isRunning').then(v => v === false),
+                {timeout: 30000, interval: 1000}
+            );
+            cy.apollo({mutation: setStartupDelay, variables: {delayMs: 5000}});
+        };
+
+        afterEach(() => {
+            cy.apollo({mutation: setStartupDelay, variables: {delayMs: 0}});
+        });
+
         it('starts the cleaner and returns true', () => {
             cy.apollo({
                 mutation: runCleaner,
@@ -159,6 +176,7 @@ describe('Versions Cleaner - GraphQL API', () => {
         });
 
         it('reports as running immediately after start', () => {
+            armStartupDelay();
             cy.apollo({
                 mutation: runCleaner,
                 variables: {
@@ -177,6 +195,7 @@ describe('Versions Cleaner - GraphQL API', () => {
         });
 
         it('returns false when a clean is already in progress', () => {
+            armStartupDelay();
             cy.apollo({
                 mutation: runCleaner,
                 variables: {

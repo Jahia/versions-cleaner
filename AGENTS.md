@@ -91,6 +91,8 @@ the nested fields (`run`, `isRunning`, …) within that container, not top-level
 
 Test helpers (`createTestVersions`, `deleteTestNode`, `versionsCleanerVersionCount`, `versionsCleanerHistoryExists`) are used exclusively by these tests.
 
+Run the Cypress suite on Jahia 8.2.3.x only (8.2.3.11 or later). Jahia 8.2.4 disables the writes of the JCR versioning, and the test helpers need real version histories. For the Docker harness in `tests/`, set `JAHIA_IMAGE` to an 8.2.3.x image.
+
 ## Build
 
 ```bash

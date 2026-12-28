@@ -106,6 +106,14 @@
   border-color: #767676;
 }
 
+/* The tripled classes outrank the pale focus outline of the Moonstone Input. #0077cc on white = 4.6:1 (SC 1.4.11, 2.4.7). */
+.vc_input.vc_input.vc_input:focus-within,
+.vc_inputWide.vc_inputWide.vc_inputWide:focus-within {
+  outline: 2px solid #0077cc;
+  outline-offset: 2px;
+  border-color: #0077cc;
+}
+
 /* The editor stylesheet of Jahia (edit_en.css) sets the padding, margin and border of every fieldset with !important. */
 .vc_checkboxGroup {
   display: flex;

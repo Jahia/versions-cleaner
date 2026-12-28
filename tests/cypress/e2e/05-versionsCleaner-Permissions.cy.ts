@@ -69,13 +69,13 @@ describe('Versions Cleaner — permission enforcement', () => {
         it('hides the admin panel from a user without the permission', () => {
             cy.login(DENIED_USER, PASSWORD);
             cy.visit(ADMIN_PATH, {failOnStatusCode: false});
-            cy.contains('h2', 'Versions Cleaner').should('not.exist');
+            cy.contains('h1', 'Versions Cleaner').should('not.exist');
         });
 
         it('shows the admin panel to a user granted only the module permission', () => {
             cy.login(ALLOWED_USER, PASSWORD);
             cy.visit(ADMIN_PATH);
-            cy.contains('h2', 'Versions Cleaner').should('be.visible');
+            cy.contains('h1', 'Versions Cleaner').should('be.visible');
         });
     });
 });

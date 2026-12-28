@@ -146,6 +146,7 @@ export const SchedulerConfig = () => {
                         </label>
                         <Input
                             id="vc-cron"
+                            size="big"
                             className={styles.vc_inputWide}
                             value={loading ? '' : form.cronExpression}
                             isDisabled={loading || form.disabled}
@@ -171,6 +172,7 @@ export const SchedulerConfig = () => {
                         </label>
                         <NumberInput
                             id="vc-cfg-nb-versions"
+                            size="big"
                             className={styles.vc_input}
                             value={String(form.nbVersionsToKeep)}
                             allowNegative
@@ -194,6 +196,7 @@ export const SchedulerConfig = () => {
                         </label>
                         <NumberInput
                             id="vc-cfg-max-time"
+                            size="big"
                             className={styles.vc_input}
                             value={String(form.maxExecutionTimeInMs)}
                             min={0}

@@ -164,6 +164,7 @@ export const VersionsCleanerAdmin = () => {
                         </label>
                         <NumberInput
                             id="vc-nb-versions"
+                            size="big"
                             className={styles.vc_input}
                             value={String(form.nbVersionsToKeep)}
                             allowNegative
@@ -186,6 +187,7 @@ export const VersionsCleanerAdmin = () => {
                         </label>
                         <NumberInput
                             id="vc-max-time"
+                            size="big"
                             className={styles.vc_input}
                             value={String(form.maxExecutionTimeInMs)}
                             min={0}
@@ -208,6 +210,7 @@ export const VersionsCleanerAdmin = () => {
                         </label>
                         <NumberInput
                             id="vc-pause"
+                            size="big"
                             className={styles.vc_input}
                             value={String(form.pauseDuration)}
                             min={0}
@@ -228,6 +231,7 @@ export const VersionsCleanerAdmin = () => {
                         </label>
                         <Input
                             id="vc-subtree"
+                            size="big"
                             className={styles.vc_inputWide}
                             placeholder={t('label.subtreePathPlaceholder')}
                             value={form.subtreePath}

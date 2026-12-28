@@ -100,7 +100,14 @@
   width: min(420px, 100%);
 }
 
-.vc_checkboxGroup {
+/* The doubled classes outrank the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.vc_input.vc_input,
+.vc_inputWide.vc_inputWide {
+  border-color: #767676;
+}
+
+/* The doubled class outranks the fieldset style of the Jahia administration. */
+.vc_checkboxGroup.vc_checkboxGroup {
   display: flex;
   flex-direction: column;
   gap: var(--moon-spacing-small);

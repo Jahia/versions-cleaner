@@ -17,7 +17,7 @@ describe('Versions Cleaner - Execution UI', () => {
     it('shows the page title', () => {
         cy.login();
         cy.visit(adminPath);
-        cy.contains('h2', 'Versions Cleaner').should('be.visible');
+        cy.contains('h1', 'Versions Cleaner').should('be.visible');
     });
 
     it('shows the description block', () => {

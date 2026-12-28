@@ -22,7 +22,7 @@ export const SchedulerConfig = () => {
     const [saveStatus, setSaveStatus] = useState(null);
 
     useEffect(() => {
-        document.title = `${t('label.menu_configuration')} — Jahia Administration`;
+        document.title = `${t('label.title_configuration')} — Jahia Administration`;
     }, [t]);
 
     const {data, loading} = useQuery(GET_CONFIG, {fetchPolicy: 'network-only'});
@@ -78,7 +78,7 @@ export const SchedulerConfig = () => {
             className={styles.vc_layout}
             header={
                 <Header
-                    title={t('label.menu_configuration')}
+                    title={t('label.title_configuration')}
                     mainActions={
                         <Button
                             type="button"

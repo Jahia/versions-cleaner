@@ -4,6 +4,7 @@
     "menu_execution": "Execution",
     "menu_configuration": "Configuration",
     "title": "Versions Cleaner",
+    "title_configuration": "Versions Cleaner – Configuration",
     "description": "Scan the JCR version storage tree to reduce history size and remove orphaned versions. The operation runs asynchronously in the background.",
     "run": "Run cleaner",
     "running": "Clean in progress…",

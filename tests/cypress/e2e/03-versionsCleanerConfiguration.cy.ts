@@ -46,7 +46,7 @@ describe('Versions Cleaner - Configuration UI', () => {
     it('shows the Configuration page title', () => {
         cy.login();
         cy.visit(adminPath);
-        cy.contains('h1', 'Configuration').should('be.visible');
+        cy.contains('h1', 'Versions Cleaner – Configuration').should('be.visible');
     });
 
     it('shows the description block', () => {
